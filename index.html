@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Md Shohel Khan</title>
 <meta name="description" content="Md Shohel Khan is a PhD student at Bangladesh University of Engineering and Technology who researches cloud computing, distributed systems and security. Publications, research code and software.">
 <link rel="canonical" href="https://shohelex.github.io/">
@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://shohelex.github.io/images/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=0480bb02">
+<link rel="stylesheet" href="portfolio.css?v=072883fd">
+<script src="scenes.js?v=3edfd467" defer></script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -88,21 +89,29 @@
   <h3 class="sub">Publications</h3>
   <ol class="papers">
    <li><span class="year">2027</span><div><h4><a href="https://www.sciencedirect.com/science/article/abs/pii/S1389128626009199">SPeCTRA: Stealthy PPO-enhanced coordinated trigger attack against Robust Federated Aggregation</a></h4>
-    <p>Shaikh Al Harun, <b>Md Shohel Khan</b>, Sifat Shikdhar, Hirak Mondal, Avi Deb Raha, Anupam Kumar Bairagi, Sujit Biswas</p><p class="venue">Computer Networks 292, 112907</p></div>
-    <p class="get"><a href="https://github.com/shohelex/spectra-federated-backdoor">Code</a></p></li>
+    <p>Shaikh Al Harun, <b>Md Shohel Khan</b>, Sifat Shikdhar, Hirak Mondal, Avi Deb Raha, Anupam Kumar Bairagi, Sujit Biswas</p><p class="venue">Computer Networks 292, 112907 <a href="https://github.com/shohelex/spectra-federated-backdoor">Code</a></p>
+    <p class="shows">A few clients send poisoned updates that look normal, get past the defenses and plant a hidden trigger in the shared model. A reinforcement-learning agent keeps adjusting the trigger while the model trains. The attack got past eight defenses on three image datasets: SVHN, CIFAR-10 and Fashion-MNIST.</p></div>
+    <figure class="viz" data-scene="spectra"></figure></li>
    <li><span class="year">2026</span><div><h4><a href="https://doi.org/10.2139/ssrn.7596989">Buraq: A Fast Pod Scheduling Framework for Multi-Cluster Kubernetes with Hard Privacy and Residency Gates</a></h4>
-    <p><b>Md Shohel Khan</b>, Rubaiyat Sha Fardin Siam, Muhammad Abdullah Adnan</p><p class="venue">Preprint, SSRN</p></div></li>
+    <p><b>Md Shohel Khan</b>, Rubaiyat Sha Fardin Siam, Muhammad Abdullah Adnan</p><p class="venue">Preprint, SSRN</p>
+    <p class="shows">Buraq removes every node that fails a pod’s privacy rules, then ranks the rest by performance and privacy. It reuses the last ranking when it can, which raises throughput by 41% at 5,000 nodes. On three real clusters in three regions, every residency-bound pod that arrived outside its region was moved into the right one.</p></div>
+    <figure class="viz" data-scene="buraq"></figure></li>
    <li><span class="year">2025</span><div><h4><a href="https://link.springer.com/article/10.1007/s11761-024-00404-z">A framework for checking and mitigating the security vulnerabilities of cloud service RESTful APIs</a></h4>
-    <p><b>Md Shohel Khan</b>, Rubaiyat Sha Fardin Siam, Muhammad Abdullah Adnan</p><p class="venue">Service Oriented Computing and Applications 19 (3), 187–208</p></div>
-    <p class="get"><a href="https://www.researchgate.net/profile/Md-Khan-115/publication/380975136_A_framework_for_checking_and_mitigating_the_security_vulnerabilities_of_cloud_service_RESTful_APIs/links/66ab1f344433ad480e8a1305/A-framework-for-checking-and-mitigating-the-security-vulnerabilities-of-cloud-service-RESTful-APIs.pdf">PDF</a></p></li>
+    <p><b>Md Shohel Khan</b>, Rubaiyat Sha Fardin Siam, Muhammad Abdullah Adnan</p><p class="venue">Service Oriented Computing and Applications 19 (3), 187–208 <a href="https://www.researchgate.net/profile/Md-Khan-115/publication/380975136_A_framework_for_checking_and_mitigating_the_security_vulnerabilities_of_cloud_service_RESTful_APIs/links/66ab1f344433ad480e8a1305/A-framework-for-checking-and-mitigating-the-security-vulnerabilities-of-cloud-service-RESTful-APIs.pdf">PDF</a></p>
+    <p class="shows">A reverse proxy checks each request before it reaches the API and stops SQL injection, XSS and malicious domains. It also checks security rules whenever a cloud resource is created or deleted, finding violations up to 48.90% faster than earlier work. A machine-learning model helps it recognise SQL injection.</p></div>
+    <figure class="viz" data-scene="rest"></figure></li>
    <li><span class="year">2020</span><div><h4><a href="https://ieeexplore.ieee.org/abstract/document/9298036/">Prediction of Dengue Infected Areas using A Novel Blockchain based Crowdsourcing Framework</a></h4>
-    <p><b>Md Shohel Khan</b>, Ajoy Das, Md. Shohrab Hossain, Husnu S. Narman</p><p class="venue">IEEE UEMCON 2020, 720–726</p></div>
-    <p class="get"><a href="https://www.researchgate.net/profile/Md-Khan-115/publication/347978311_Prediction_of_Dengue_Infected_Areas_using_A_Novel_Blockchain_based_Crowdsourcing_Framework/links/601a2f16a6fdcc37a8fc2877/Prediction-of-Dengue-Infected-Areas-using-A-Novel-Blockchain-based-Crowdsourcing-Framework.pdf">PDF</a></p></li>
+    <p><b>Md Shohel Khan</b>, Ajoy Das, Md. Shohrab Hossain, Husnu S. Narman</p><p class="venue">IEEE UEMCON 2020, 720–726 <a href="https://www.researchgate.net/profile/Md-Khan-115/publication/347978311_Prediction_of_Dengue_Infected_Areas_using_A_Novel_Blockchain_based_Crowdsourcing_Framework/links/601a2f16a6fdcc37a8fc2877/Prediction-of-Dengue-Infected-Areas-using-A-Novel-Blockchain-based-Crowdsourcing-Framework.pdf">PDF</a></p>
+    <p class="shows">Patients and citizens report likely infection sites. The reports become two heatmaps, so that people and the authorities can prepare. The system runs on the Ethereum blockchain, and token checks help keep fake locations out.</p></div>
+    <figure class="viz" data-scene="dengue"></figure></li>
    <li><span class="year">2020</span><div><h4><a href="https://telkomnika.uad.ac.id/index.php/TELKOMNIKA/article/view/13288">A survey on android security: development and deployment hindrance and best practices</a></h4>
-    <p>Ratul Sikder, <b>Md Shohel Khan</b>, Md Shohrab Hossain, Wazir Zada Khan</p><p class="venue">TELKOMNIKA 18 (1), 485–499</p></div>
-    <p class="get"><a href="https://telkomnika.uad.ac.id/index.php/TELKOMNIKA/article/viewFile/13288/7567">PDF</a></p></li>
+    <p>Ratul Sikder, <b>Md Shohel Khan</b>, Md Shohrab Hossain, Wazir Zada Khan</p><p class="venue">TELKOMNIKA 18 (1), 485–499 <a href="https://telkomnika.uad.ac.id/index.php/TELKOMNIKA/article/viewFile/13288/7567">PDF</a></p>
+    <p class="shows">Android limits what an app may reach, and Google keeps tightening what developers can use. The survey covers system-level app development, privacy issues and the history of Android, with advice on what developers and users can do to lower the risk.</p></div>
+    <figure class="viz" data-scene="android"></figure></li>
    <li><span class="year">2019</span><div><h4><a href="https://link.springer.com/chapter/10.1007/978-3-030-23502-4_19">A Hybrid Approach for Synchronizing Clocks in Distributed Systems</a></h4>
-    <p><b>Md Shohel Khan</b>, Ratul Sikder, Muhammad Abdullah Adnan</p><p class="venue">Cloud Computing, CLOUD 2019, 271–286</p></div></li>
+    <p><b>Md Shohel Khan</b>, Ratul Sikder, Muhammad Abdullah Adnan</p><p class="venue">Cloud Computing, CLOUD 2019, 271–286</p>
+    <p class="shows">Servers take the time from GPS and pass it on over NTP, so distant machines agree on the time more closely than with NTP alone. The paper studies existing protocols, then builds decentralized NTP servers that use GPS.</p></div>
+    <figure class="viz" data-scene="clock"></figure></li>
   </ol>
 
   <div class="interests">
@@ -120,24 +129,28 @@
     <div class="shot"><img src="images/daylight-calendar.webp" width="576" height="800" loading="lazy" alt="Daylight’s calendar on an Android phone, showing one repeating task on 23 December 2026"></div>
     <div class="text">
      <h3><a href="daylight/">Daylight</a></h3>
-     <p>An Android planner for prayer times, Qaza, Quran reading and daily tasks. Records stay on the phone, with optional encrypted backup to the user’s own Google Drive.</p>
+     <p>An Android planner for prayer times, Qaza, Quran reading and daily tasks, with reminders and repeating plans. Records stay on the phone, with optional encrypted backup to the user’s own Google Drive.</p>
      <p class="meta">Android app, in preview <a href="https://github.com/shohelex/Daylight">Source</a></p>
     </div>
    </article>
    <div class="tools">
-    <article><h3><a href="https://github.com/shohelex/latex-sidekick">LaTeX Sidekick</a></h3><p>Write papers in VS Code the way Overleaf does it, on your own machine: build on save, PDF beside the source, and errors explained in plain English.</p><p class="meta">VS Code extension</p></article>
-    <article><h3><a href="https://github.com/shohelex/avoid-desk-rejection">Avoid Desk Rejection</a></h3><p>Screens a manuscript the way a journal editor does. It runs 97 checks on scope, novelty, methods, references and the cover letter.</p><p class="meta">Claude Code plugin <a href="https://www.youtube.com/watch?v=7IzosKXl-xg">Video</a></p></article>
-    <article><h3><a href="https://github.com/shohelex/slow-internet-fix">Internet Fix</a></h3><p>Watches a flaky Wi-Fi connection every minute, applies gentle fixes by itself and shows what is wrong on a live dashboard.</p><p class="meta">Windows tool</p></article>
-    <article><h3><a href="https://github.com/shohelex/duplex-guard">Duplex Guard</a></h3><p>Keeps two-sided printing working from any app by fixing page sizes and stopping the driver from silently turning duplex off.</p><p class="meta">Windows tool, set up for the Epson L6460</p></article>
+    <article><h3><a href="https://github.com/shohelex/latex-sidekick">LaTeX Sidekick</a></h3><p>Write papers in VS Code the way Overleaf does it, on your own machine: build on save, PDF beside the source, and errors explained in plain English. It also searches your citations and jumps between the PDF and the source.</p><p class="meta">VS Code extension</p></article>
+    <article><h3><a href="https://github.com/shohelex/avoid-desk-rejection">Avoid Desk Rejection</a></h3><p>Screens a manuscript the way a journal editor does. It runs 97 checks on scope, novelty, methods, references and the cover letter, and suggests a better-fitting journal if there is one.</p><p class="meta">Claude Code plugin <a href="https://www.youtube.com/watch?v=7IzosKXl-xg">Video</a></p></article>
+    <article><h3><a href="https://github.com/shohelex/slow-internet-fix">Internet Fix</a></h3><p>Watches a flaky Wi-Fi connection every minute, applies gentle fixes by itself and shows what is wrong on a live dashboard. It spots weak signal, slow name lookups, the wrong Wi-Fi band and more, with one-click fixes.</p><p class="meta">Windows tool</p></article>
+    <article><h3><a href="https://github.com/shohelex/duplex-guard">Duplex Guard</a></h3><p>Keeps two-sided printing working from any app by fixing page sizes and stopping the driver from silently turning duplex off. You choose one-sided or two-sided by choosing the printer.</p><p class="meta">Windows tool, set up for the Epson L6460</p></article>
    </div>
   </div>
 
   <h3 class="sub">Research code</h3>
   <div class="code">
-   <article><h4><a href="https://github.com/shohelex/Kubernetes_Research_V1">Kubernetes Research</a></h4><p>A multi-cluster pod scheduler that enforces data residency, isolation and encryption, with benchmarks against kube-scheduler, YuniKorn, Volcano and Karmada.</p><p class="meta">Go <a href="https://doi.org/10.5281/zenodo.23737115">Zenodo</a></p></article>
-   <article><h4><a href="https://github.com/shohelex/spectra-federated-backdoor">SPeCTRA</a></h4><p>Reference implementation of a backdoor attack on federated learning, tested against eight aggregation defenses on SVHN, CIFAR-10 and Fashion-MNIST.</p><p class="meta">Python <a href="https://doi.org/10.5281/zenodo.23850774">Zenodo</a></p></article>
-   <article><h4><a href="https://github.com/shohelex/Accounted_Ingestion">Accounted Ingestion</a></h4><p>An ingest pipeline that returns a signed receipt for every event it accepts, so anyone can check later that none was dropped.</p><p class="meta">Python <a href="https://doi.org/10.5281/zenodo.24404927">Zenodo</a></p></article>
-   <article><h4><a href="https://github.com/shohelex/dengue-alert-benchmark">Dengue Alert Benchmark</a></h4><p>Compares outbreak alert rules for 12 city corporations in Bangladesh, on synthetic data that describes no real person.</p><p class="meta">Python <a href="https://doi.org/10.5281/zenodo.24865167">Zenodo</a></p></article>
+   <article><div><h4><a href="https://github.com/shohelex/Kubernetes_Research_V1">Kubernetes Research</a></h4><p>Schedules pods across clusters under residency, isolation and encryption rules, and checks the node again just before placing a pod. It can write every decision to a hash-chained log. Benchmarked against kube-scheduler, YuniKorn, Volcano and Karmada, with runs on AWS and Hetzner clusters.</p><p class="meta">Go <a href="https://doi.org/10.5281/zenodo.23737115">Zenodo</a></p></div>
+    <figure class="viz" data-scene="recheck"></figure></article>
+   <article><div><h4><a href="https://github.com/shohelex/spectra-federated-backdoor">SPeCTRA</a></h4><p>Reference code for the SPeCTRA attack on federated learning, tested against eight defenses. The trigger hides in the colour channels, so the picture looks the same but the model answers differently. It comes with the settings of every experiment, the results behind each table and the scripts that redraw the figures.</p><p class="meta">Python <a href="https://doi.org/10.5281/zenodo.23850774">Zenodo</a></p></div>
+    <figure class="viz" data-scene="trigger"></figure></article>
+   <article><div><h4><a href="https://github.com/shohelex/Accounted_Ingestion">Accounted Ingestion</a></h4><p>Returns a signed receipt for every event it accepts. The logs are anchored in write-once storage, so if a record is missing, the audit finds the gap and a judge program can decide the complaint offline. It includes TLA+ models and the raw results of the paper’s runs.</p><p class="meta">Python <a href="https://doi.org/10.5281/zenodo.24404927">Zenodo</a></p></div>
+    <figure class="viz" data-scene="receipts"></figure></article>
+   <article><div><h4><a href="https://github.com/shohelex/dengue-alert-benchmark">Dengue Alert Benchmark</a></h4><p>Compares outbreak alert rules at the same false-alarm rate, for 12 city corporations in Bangladesh. It asks what reports from patients, diagnostic centres and citizens add to hospital counts once a privacy layer protects them. The data is synthetic and describes no real person.</p><p class="meta">Python <a href="https://doi.org/10.5281/zenodo.24865167">Zenodo</a></p></div>
+    <figure class="viz" data-scene="alerts"></figure></article>
   </div>
  </div>
 </section>
