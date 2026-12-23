@@ -180,6 +180,59 @@
     },
   };
 
+  // Small loops for the interests. Each ends where it starts.
+  const glyphs = {
+    cloud() {
+      const k = kit(58, 58, 13), up = (t) => [[t, home], [t + 700, k.by(0, 0, 2.3)], [t + 1000, k.by(0, 0, 2.3)], [t + 1700, home]];
+      return { T: 4200, move: { sky: [[0, home], [2100, { transform: 'translate(0px,-3px)' }], [4200, home]], a: up(200), b: up(2100) },
+        svg: k.plate(0, 0, 5, 4) + k.g('mid', k.box(.6, 1.4, 0, 1, 1, .8)) + k.g('high', k.box(3.2, 1.4, 0, 1, 1, 1.2)) + k.g('hot', k.box(.85, 1.65, .8, .5, .5, .5), 'a') + k.g('hot', k.box(3.45, 1.65, 1.2, .5, .5, .5), 'b')
+          + `<g data-k="sky"><path class="sky" transform="translate(64 26)" d="M-25 9a9.500 9.500 0 0 1 0-19 14 14 0 0 1 26-6 12 12 0 0 1 19 9 8.500 8.500 0 0 1 3 16z"/></g>` };
+    },
+    network() {
+      const k = kit(62, 26, 13), spots = [[.2, 4.2], [4.4, .4], [4.6, 4.6]], c = spots.map(([x, y]) => k.P(x + .5, y + .5, 1.1)), to = (i) => ({ transform: `translate(${r(c[i][0] - c[0][0])}px,${r(c[i][1] - c[0][1])}px)` });
+      return { T: 4200, move: { dot: [[0, home], [900, to(1)], [1400, to(1)], [2300, to(2)], [2800, to(2)], [3700, home], [4200, home]] },
+        svg: spots.map(([x, y], i) => k.g('plate', k.box(x - .5, y - .5, -.2, 2, 2, .2)) + k.g(['mid', 'high', 'low'][i], k.box(x, y, 0, 1, 1, 1))).join('') + `<path class="ray" d="M${c.map((p) => p.join(' ')).join('L')}Z"/><g data-k="dot"><circle class="dot" cx="${c[0][0]}" cy="${c[0][1]}" r="4.500"/></g>` };
+    },
+    lock() {
+      const k = kit(60, 48, 13), [x, y] = k.P(2.5, 2, 2), [a, b] = k.P(2.5, 2.75, 1);
+      return { T: 3800, move: { bar: [[0, home], [500, home], [1000, { transform: 'translate(0px,-9px)' }], [2000, { transform: 'translate(0px,-9px)' }], [2350, home], [3800, home]], ring: [[0, { opacity: .15 }], [2300, { opacity: .15 }], [2600, show], [3300, show], [3800, { opacity: .15 }]] },
+        svg: k.plate(0, 0, 5, 4) + `<g data-k="ring"><ellipse class="halo" cx="${k.P(2.5, 2)[0]}" cy="${k.P(2.5, 2)[1]}" rx="37" ry="21"/></g><g data-k="bar"><path class="shackle" d="M${x - 11} ${y + 4}V${y - 8}a11 11 0 0 1 22 0V${y + 4}"/></g>` + k.g('hot', k.box(1.1, 1.25, 0, 2.8, 1.5, 2)) + `<ellipse class="hole" cx="${a - 1}" cy="${b}" rx="2.600" ry="4"/>` };
+    },
+    scan() {
+      const k = kit(58, 34, 13), at = [[.6, .5], [2.2, 2.4], [3.8, .6], [4.6, 2.6]], seen = 1700, [x, y] = k.P(4.15, .95);
+      return { T: 4000, move: { bar: [[0, home], [2500, k.by(5.3, 0)], [2800, k.by(5.3, 0)], [4000, home]], bad: [[0, hide], [seen, hide], [seen + 250, show], [3500, show], [4000, hide]] },
+        svg: k.plate(0, 0, 6, 4) + at.map(([a, b]) => k.g('mid', k.box(a, b, 0, .8, .8, .8))).join('') + `<g data-k="bad">${k.g('hot', k.box(3.8, .6, 0, .8, .8, .8))}<ellipse class="halo" cx="${x}" cy="${y}" rx="15" ry="8.700"/></g>` + k.g('gate', k.box(.2, 0, 0, .14, 4, 1.9), 'bar') };
+    },
+    agent() {
+      const k = kit(58, 34, 13), at = [[.5, .5, .6], [4.2, .8, 1], [2.2, 3, .5]], go = (i) => [at[i][0] - at[0][0], at[i][1] - at[0][1], at[i][2] - at[0][2]], hop = (i, j) => { const a = go(i), b = go(j); return k.by((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.max(a[2], b[2]) + 1.5); };
+      return { T: 4200, move: { me: [[0, home], [450, hop(0, 1)], [900, k.by(...go(1))], [1500, k.by(...go(1))], [1950, hop(1, 2)], [2400, k.by(...go(2))], [3000, k.by(...go(2))], [3450, hop(2, 0)], [3900, home], [4200, home]] },
+        svg: k.plate(0, 0, 6, 4.4) + at.map(([x, y, h], i) => k.g(['low', 'high', 'mid'][i], k.box(x, y, 0, 1.1, 1.1, h))).join('') + k.g('hot', k.box(.7, .7, .6, .7, .7, .7), 'me') };
+    },
+    parts() {
+      const k = kit(64, 42, 11.5), move = {}; let svg = '';
+      for (const z of [0, 1]) for (const x of [0, 1]) for (const y of [0, 1]) { const id = `c${x}${y}${z}`, far = k.by((x - .5) * 1.5, (y - .5) * 1.5, (z - .1) * .8); move[id] = [[0, home], [500, home], [1300, far], [2500, far], [3300, home], [3900, home]]; svg += k.g(x && y && z ? 'hot' : ['low', 'mid', 'high'][(x + y * 2 + z) % 3], k.box(1 + x * 1.3, 1 + y * 1.3, z * 1.3, 1.25, 1.25, 1.25), id); }
+      return { T: 3900, move, svg: k.plate(-.5, -.5, 6, 6) + svg };
+    },
+    union() {
+      const k = kit(63, 32, 11.5), at = [[.2, .2], [4.6, .2], [.2, 4.6], [4.6, 4.6]], move = { core: [[0, { opacity: .25 }], [1500, { opacity: .25 }], [1900, show], [3000, show], [3800, { opacity: .25 }]] }; let sent = '';
+      at.forEach(([x, y], i) => { sent += k.g('hot', k.box(x + .25, y + .25, .5, .45, .45, .45), `s${i}`); move[`s${i}`] = [[0, { ...home, ...hide }], [250, { ...home, ...show }], [1500, { ...show, ...k.by(2.2 - x, 2.2 - y, 1.1) }], [1700, { ...hide, ...k.by(2.2 - x, 2.2 - y, 1.1) }], [3700, { ...hide, ...k.by(2.2 - x, 2.2 - y, 1.1) }], [3750, { ...hide, ...home }], [3800, { ...hide, ...home }]]; });
+      const [x, y] = k.P(2.9, 2.9, 1.4);
+      return { T: 3800, move, svg: k.plate(-.2, -.2, 6, 6) + k.g('mid', k.box(.2, .2, 0, .95, .95, .5) + k.box(4.6, .2, 0, .95, .95, .5) + k.box(.2, 4.6, 0, .95, .95, .5)) + k.g('high', k.box(2.1, 2.1, 0, 1.6, 1.6, 1.4)) + `<g data-k="core"><ellipse class="dot" cx="${x}" cy="${y}" rx="8" ry="4.600"/></g>` + k.g('mid', k.box(4.6, 4.6, 0, .95, .95, .5)) + sent };
+    },
+    pods() {
+      const k = kit(62, 40, 13), move = {}; let pods = '';
+      [[1, 1], [3, 1], [1, 3], [3, 3]].forEach(([x, y], i) => { const t = 200 + i * 420; pods += k.g(i === 3 ? 'hot' : 'low', k.box(x, y, .6, 1, 1, .9), `p${i}`); move[`p${i}`] = [[0, { ...hide, transform: 'translate(0px,-26px)' }], [t, { ...hide, transform: 'translate(0px,-26px)' }], [t + 150, show], [t + 520, home], [3500, { ...show, ...home }], [3900, { ...hide, ...home }], [4000, { ...hide, transform: 'translate(0px,-26px)' }]]; });
+      return { T: 4000, move, svg: k.g('high', k.box(0, 0, 0, 5, 5, .6)) + [[1, 1], [3, 1], [1, 3], [3, 3]].map(([x, y]) => k.face('socket', [x, y, .6], [x + 1, y, .6], [x + 1, y + 1, .6], [x, y + 1, .6])).join('') + pods };
+    },
+    page() {
+      const k = kit(64, 32, 10), move = {}; let lines = '';
+      [4, 3.2, 3.8, 2.4].forEach((w, i) => { lines += k.g(i ? 'mid' : 'high', k.face('t', [.8, .9 + i * 1.1, .25], [.8 + w, .9 + i * 1.1, .25], [.8 + w, 1.3 + i * 1.1, .25], [.8, 1.3 + i * 1.1, .25]), `t${i}`); move[`t${i}`] = [[0, hide], [250 + i * 350, hide], [500 + i * 350, show], [3500, show], [3900, hide]]; });
+      const [x, y] = k.P(4.1, 5, .25);
+      move.ok = [[0, { ...hide, transform: 'scale(.3)' }], [1800, { ...hide, transform: 'scale(.3)' }], [2100, { ...show, transform: 'scale(1)' }], [3500, { ...show, transform: 'scale(1)' }], [3900, { ...hide, transform: 'scale(1)' }]];
+      return { T: 3900, move, svg: k.plate(-.5, -.5, 7, 7) + k.g('paper', k.box(.2, .2, 0, 5.4, 5.8, .25)) + lines + `<g transform="translate(${x} ${y - 9})"><g data-k="ok"><circle class="dot" r="9.500"/><path class="tick" d="M-4.200.300-1.300 3.200 4.300-3"/></g></g>` };
+    },
+  };
+
   const still = matchMedia('(prefers-reduced-motion:reduce)');
   // On arrival a scene joins the queue. They start one after another from the top, and leave the queue when scrolled away.
   const queue = new Map(); let timer = 0, next = 0;
@@ -192,6 +245,15 @@
       pump();
     }, Math.max(80, next - performance.now()));
   };
+  const run = (el, steps, easing, length) => {
+    // Each property starts at its first value and holds its last one through the pause at the end.
+    const first = {}, final = {};
+    for (const [, p] of steps) for (const key in p) { first[key] ??= p[key]; final[key] = p[key]; }
+    const a = el.animate([{ offset: 0, ...first }, ...steps.map(([t, p]) => ({ offset: t / length, ...p })), { offset: 1, ...final }].map((f) => ({ easing, ...f })), { duration: length, iterations: Infinity });
+    a.pause();
+    return a;
+  };
+  const smooth = 'cubic-bezier(.4,0,.3,1)';
   const PACE = 1.45, HOLD = 2200, SEAM = 260;
   const build = (box, order) => {
     const { T, move, svg, say } = scenes[box.dataset.scene](), length = T * PACE + HOLD;
@@ -203,17 +265,9 @@
     button.type = 'button';
     button.innerHTML = `<svg class="stage" viewBox="0 0 320 218" aria-hidden="true">${svg}${lines}</svg><span class="toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="bars" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="tri" d="M8 5l11 7-11 7z"/></svg></span>`;
     box.append(button);
-    const run = (el, steps, easing) => {
-      // Each property starts at its first value and holds its last one through the pause at the end.
-      const first = {}, final = {};
-      for (const [, p] of steps) for (const key in p) { first[key] ??= p[key]; final[key] = p[key]; }
-      const a = el.animate([{ offset: 0, ...first }, ...steps.map(([t, p]) => ({ offset: t / length, ...p })), { offset: 1, ...final }].map((f) => ({ easing, ...f })), { duration: length, iterations: Infinity });
-      a.pause();
-      return a;
-    };
-    const runs = [...button.querySelectorAll('[data-k]')].filter((el) => move[el.dataset.k]).map((el) => run(el, move[el.dataset.k].map(([t, p]) => [t * PACE, p]), 'cubic-bezier(.4,0,.3,1)'));
+    const runs = [...button.querySelectorAll('[data-k]')].filter((el) => move[el.dataset.k]).map((el) => run(el, move[el.dataset.k].map(([t, p]) => [t * PACE, p]), smooth, length));
     // A short fade hides the jump back to the start.
-    runs.push(run(button.firstChild, [[0, hide], [SEAM, show], [length - SEAM, show], [length, hide]], 'linear'));
+    runs.push(run(button.firstChild, [[0, hide], [SEAM, show], [length - SEAM, show], [length, hide]], 'linear', length));
     const seek = (t) => runs.forEach((a) => { a.currentTime = t; });
     let started = false, stopped = still.matches;
     const label = () => { box.classList.toggle('stopped', stopped); button.setAttribute('aria-label', `${stopped ? 'Play' : 'Pause'} the animation`); };
@@ -227,4 +281,25 @@
     }, { threshold: [0, .5] }).observe(box);
   };
   document.querySelectorAll('[data-scene]').forEach(build);
+
+  document.querySelectorAll('[data-glyph]').forEach((box) => {
+    const { T, move, svg } = glyphs[box.dataset.glyph]();
+    box.innerHTML = `<svg viewBox="0 0 128 104" aria-hidden="true">${svg}</svg>`;
+    const runs = [...box.querySelectorAll('[data-k]')].map((el) => run(el, move[el.dataset.k], smooth, T));
+    if (still.matches) { runs.forEach((a) => { a.currentTime = T * .65; }); return; }
+    new IntersectionObserver(([e]) => runs.forEach((a) => (e.isIntersecting ? a.play() : a.pause()))).observe(box);
+  });
+
+  // The video loads from YouTube only when someone presses play. Without this script the link opens YouTube.
+  document.querySelectorAll('[data-video]').forEach((link) => link.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&rel=0`;
+    player.title = link.dataset.title;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    link.replaceWith(player);
+    player.focus();
+  }));
 })();
