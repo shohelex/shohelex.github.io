@@ -227,6 +227,7 @@ figcaption{font-weight:600;margin-bottom:10px}
 .digit{width:17px;height:24px;overflow:hidden;border-radius:4px;background:linear-gradient(var(--high-l) 50%,var(--high-r) 50%);color:var(--bg);font-size:14px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
 .digit>span{display:block}
 .digit.pad{opacity:.3}
+.comma{width:4px;margin-left:-1px;font-size:16px;font-weight:700;color:var(--ink)}
 .digit:last-child{background:linear-gradient(var(--pod-l) 50%,var(--pod-r) 50%);color:#fff}
 .contact a,.contact li span{display:inline-flex;align-items:center;gap:8px;padding-block:5px;white-space:nowrap}
 .contact a{color:var(--ink);text-decoration-color:var(--line)}

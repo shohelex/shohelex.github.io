@@ -315,8 +315,9 @@
     if (add) localStorage.setItem('counted', '1');
     const { value } = await answer.json();
     if (!Number.isInteger(value) || value < 1) return;
+    // Four tiles at least. From 10,000 on, a tile is added for each new digit, with commas between the thousands.
     const word = value === 1 ? 'visitor' : 'visitors', digits = String(value).padStart(4, '0'), zeros = digits.length - String(value).length;
-    visits.innerHTML = `<span class="digits" role="img" aria-label="${value.toLocaleString('en')} ${word}">${[...digits].map((d, i) => `<span class="digit${i < zeros ? ' pad' : ''}"><span>${[...Array(+d + 1).keys()].join('<br>')}</span></span>`).join('')}</span><span aria-hidden="true">${word}</span>`;
+    visits.innerHTML = `<span class="digits" role="img" aria-label="${value.toLocaleString('en')} ${word}">${[...digits].map((d, i) => `${digits.length > 4 && i && (digits.length - i) % 3 === 0 ? '<span class="comma">,</span>' : ''}<span class="digit${i < zeros ? ' pad' : ''}"><span>${[...Array(+d + 1).keys()].join('<br>')}</span></span>`).join('')}</span><span aria-hidden="true">${word}</span>`;
     visits.hidden = false;
     const reels = [...visits.querySelectorAll('.digit > span')];
     reels.forEach((reel, i) => { reel.style.transform = `translateY(${-24 * digits[i]}px)`; });
