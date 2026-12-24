@@ -8,7 +8,7 @@ Plain HTML, CSS and one small script. There is nothing to build.
 |---|---|
 | `index.html` | The portfolio |
 | `portfolio.css` | Its styles |
-| `scenes.js` | The animated pictures and the video player |
+| `scenes.js` | The animated pictures, the video player and the visitor counter |
 | `daylight/`, `privacy.html`, `terms.html`, `style.css` | Pages of the Daylight app. Google sign-in uses the addresses of the privacy policy and the terms, so they must not move |
 
 To preview it, run `python -m http.server 8000` in this folder and open http://localhost:8000/.

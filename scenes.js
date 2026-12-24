@@ -302,4 +302,27 @@
     link.replaceWith(player);
     player.focus();
   }));
+
+  // The visitor counter beside "Contact". Each browser is counted once, and only on the live site.
+  // The number comes from a free service (https://abacus.jsn.cam). If it does not answer, the counter stays hidden.
+  const visits = document.querySelector('[data-counter]');
+  const count = async () => {
+    let seen = true;
+    try { seen = localStorage.getItem('counted') === '1'; } catch { /* storage is blocked: show the number, do not count */ }
+    const add = !seen && location.hostname === 'shohelex.github.io' && !navigator.webdriver;
+    const answer = await fetch(`https://abacus.jasoncameron.dev/${add ? 'hit' : 'get'}/${visits.dataset.counter}`, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8000) });
+    if (!answer.ok) return;
+    if (add) localStorage.setItem('counted', '1');
+    const { value } = await answer.json();
+    if (!Number.isInteger(value) || value < 1) return;
+    const word = value === 1 ? 'visitor' : 'visitors', digits = String(value).padStart(4, '0'), zeros = digits.length - String(value).length;
+    visits.innerHTML = `<span class="digits" role="img" aria-label="${value.toLocaleString('en')} ${word}">${[...digits].map((d, i) => `<span class="digit${i < zeros ? ' pad' : ''}"><span>${[...Array(+d + 1).keys()].join('<br>')}</span></span>`).join('')}</span><span aria-hidden="true">${word}</span>`;
+    visits.hidden = false;
+    const reels = [...visits.querySelectorAll('.digit > span')];
+    reels.forEach((reel, i) => { reel.style.transform = `translateY(${-24 * digits[i]}px)`; });
+    if (still.matches) return;
+    const rolls = reels.map((reel, i) => { const a = reel.animate([{ transform: 'none' }, { transform: reel.style.transform }], { duration: 900 + i * 220, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }); a.pause(); return a; });
+    new IntersectionObserver(([e], watch) => { if (e.isIntersecting) { rolls.forEach((a) => a.play()); watch.disconnect(); } }, { threshold: 1 }).observe(visits);
+  };
+  if (visits) count().catch(() => {});
 })();
