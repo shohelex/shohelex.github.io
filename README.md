@@ -10,6 +10,7 @@ Plain HTML, CSS and one small script. There is nothing to build.
 | `portfolio.css` | Its styles |
 | `scenes.js` | The animated pictures, the video player and the visitor counter |
 | `daylight/`, `privacy.html`, `terms.html`, `style.css` | Pages of the Daylight app. Google sign-in uses the addresses of the privacy policy and the terms, so they must not move |
+| `daylight/moon-bangladesh.txt` | The first day of each Hijri month in Bangladesh, as announced. The Daylight app reads it at this address. After each announcement, replace the `?` of that month with the date |
 
 To preview it, run `python -m http.server 8000` in this folder and open http://localhost:8000/.
 
